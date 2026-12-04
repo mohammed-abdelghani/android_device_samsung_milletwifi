@@ -23,4 +23,4 @@ PRODUCT_NAME := full_milletwifi
 PRODUCT_DEVICE := milletwifi
 PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
-PRODUCT_MODEL := milletwifi
+PRODUCT_MODEL := SM-T330
