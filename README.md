@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running ArrowOS 11.
+Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running ArrowOS 10.
 
 [العربية](#arabic)
 
@@ -13,14 +13,14 @@ Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running ArrowOS 
 
 ## Overview
 
-This repository is the ArrowOS 11 (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `arrow_milletwifi` target inside a synced ArrowOS 11 source tree.
+This repository is the ArrowOS 10 (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `arrow_milletwifi` target inside a synced ArrowOS 10 source tree.
 
 The tree is intentionally narrow: it supports only the Wi-Fi-only tablet variant. Telephony and SMS features are disabled in the device overlays, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletwifi-common` and `android_vendor_samsung_milletwifi` repositories rather than this repository.
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a ArrowOS 11 source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
-- Not verified: a full image build (requires a complete ArrowOS 11 source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
+- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a ArrowOS 10 source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
+- Not verified: a full image build (requires a complete ArrowOS 10 source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
 
 ## Features
 
@@ -52,17 +52,17 @@ This repository sits in the device-tree layer of the build: it describes the pro
 
 ## Getting started
 
-Prerequisites: a synced ArrowOS 11 source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
+Prerequisites: a synced ArrowOS 10 source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
 
 The repository provides two scripts that are meant to run from inside the source tree:
 
 ```bash
-# From device/samsung/milletwifi inside the ArrowOS 11 tree:
+# From device/samsung/milletwifi inside the ArrowOS 10 tree:
 ./extract-files.sh            # pulls blobs from a connected device via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without extracting blobs
 ```
 
-Both scripts require `tools/extract-utils/extract_utils.sh` from the ArrowOS 11 tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+Both scripts require `tools/extract-utils/extract_utils.sh` from the ArrowOS 10 tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
@@ -71,7 +71,7 @@ android_device_samsung_milletwifi/
 ├── AndroidProducts.mk        # lunch target choices (arrow_milletwifi-user/-userdebug/-eng)
 ├── BoardConfig.mk            # kernel config names, SELinux include, OTA assert devices
 ├── device.mk                 # product packages, overlays, permissions, vendor inherit
-├── arrow_milletwifi.mk     # ArrowOS 11 product definition (PRODUCT_NAME/DEVICE)
+├── arrow_milletwifi.mk     # ArrowOS 10 product definition (PRODUCT_NAME/DEVICE)
 ├── full_milletwifi.mk        # full product definition (PRODUCT_MODEL SM-T330)
 ├── manifest.xml              # HIDL manifest: android.hardware.ir 1.0
 ├── device-proprietary-files.txt  # blob list for this tree ("# No Blobs")
@@ -102,7 +102,7 @@ Unlocking the bootloader, flashing images, or running `extract-files.sh` against
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the ArrowOS 11 build |
+| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the ArrowOS 10 build |
 | [docs/03-building.md](docs/03-building.md) | Source-tree placement, blob extraction, and build entry points |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | Reference for BoardConfig, product makefiles, overlays, sepolicy, and manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | Unexecuted checklist for verifying the device on real hardware |
@@ -120,7 +120,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## Credits
 
-ArrowOS 11 project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
+ArrowOS 10 project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
 
 ---
 
@@ -130,20 +130,20 @@ ArrowOS 11 project and the CyanogenMod/AOSP heritage noted in file headers; Sams
 
 ## العربية
 
-شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام ArrowOS 11.
+شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام ArrowOS 10.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة ArrowOS 11 (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `arrow_milletwifi` داخل شجرة مصدر ArrowOS 11 متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة ArrowOS 10 (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `arrow_milletwifi` داخل شجرة مصدر ArrowOS 10 متزامَنة (synced).
 
 الشجرة مخصصة عمدًا للنسخة Wi-Fi فقط من الجهاز اللوحي: ميزات الهاتف والرسائل القصيرة (SMS) معطّلة في طبقات التراكب، ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة (proprietary blobs) من المستودعين المرافقين `android_device_samsung_milletwifi-common` و`android_vendor_samsung_milletwifi` وليس من هذا المستودع.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر ArrowOS 11 (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
-- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر ArrowOS 11 كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر ArrowOS 10 (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
+- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر ArrowOS 10 كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
 
 ## المزايا
 
@@ -182,17 +182,17 @@ ArrowOS 11 project and the CyanogenMod/AOSP heritage noted in file headers; Sams
 
 ## البدء السريع
 
-المتطلبات: شجرة مصدر ArrowOS 11 متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
+المتطلبات: شجرة مصدر ArrowOS 10 متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
 
 يوفّر المستودع سكربتين يُفترض تشغيلهما من داخل شجرة المصدر:
 
 ```bash
-# من داخل device/samsung/milletwifi في شجرة ArrowOS 11:
+# من داخل device/samsung/milletwifi في شجرة ArrowOS 10:
 ./extract-files.sh            # يسحب الملفات الثنائية من جهاز متصل عبر adb، أو مرّر مسار ROM مفكوك الضغط
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles الخاصة بالمورد دون استخراج
 ```
 
-كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة ArrowOS 11؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة ArrowOS 10؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
@@ -201,7 +201,7 @@ android_device_samsung_milletwifi/
 ├── AndroidProducts.mk        # خيارات هدف lunch (‏arrow_milletwifi-user/-userdebug/-eng)
 ├── BoardConfig.mk            # أسماء defconfig للنواة، تضمين SELinux، أجهزة OTA
 ├── device.mk                 # حزم المنتج، التراكبات، الأذونات، وراثة المورد
-├── arrow_milletwifi.mk     # تعريف منتج ArrowOS 11 (‏PRODUCT_NAME/DEVICE)
+├── arrow_milletwifi.mk     # تعريف منتج ArrowOS 10 (‏PRODUCT_NAME/DEVICE)
 ├── full_milletwifi.mk        # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T330)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.ir 1.0
 ├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة ("# No Blobs")
@@ -232,7 +232,7 @@ android_device_samsung_milletwifi/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء ArrowOS 11 |
+| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء ArrowOS 10 |
 | [docs/03-building.md](docs/03-building.md) | مواضع شجرة المصدر، واستخراج الملفات الثنائية، ونقاط البناء |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | مرجع BoardConfig وملفات تعريف المنتج والتراكبات وsepolicy والـ manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | قائمة تحقق غير منفَّذة للتحقق من الجهاز على عتاد حقيقي |
@@ -250,6 +250,6 @@ android_device_samsung_milletwifi/
 
 ## الاعتمادات
 
-مشروع ArrowOS 11 ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
+مشروع ArrowOS 10 ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
 
 </div>

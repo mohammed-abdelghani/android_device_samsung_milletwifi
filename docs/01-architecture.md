@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this repository participate in a ArrowOS 11 build for `milletwifi`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
+This document describes how the files in this repository participate in a ArrowOS 10 build for `milletwifi`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
 
 ## Repository components
 
@@ -16,7 +16,7 @@ This document describes how the files in this repository participate in a ArrowO
 | `AndroidProducts.mk` | Registers the lunch choices `arrow_milletwifi-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | Board-level configuration: includes `device/samsung/milletwifi-common/BoardConfigCommon.mk`, sets `TARGET_OTA_ASSERT_DEVICE`, selects kernel defconfigs, includes the local sepolicy, and inherits `vendor/samsung/milletwifi/BoardConfigVendor.mk`. |
 | `device.mk` | Product contents: adds the IR HAL package and permission file, the device overlay, the Soong namespace, and inherits `vendor/samsung/milletwifi/milletwifi-vendor.mk` plus `device/samsung/milletwifi-common/millet.mk`. |
-| `arrow_milletwifi.mk` | ArrowOS 11 product definition: inherits `common_full_tablet_wifionly.mk`, sets `PRODUCT_DEVICE := milletwifi`, `PRODUCT_NAME := arrow_milletwifi`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletwifi.mk` | ArrowOS 10 product definition: inherits `common_full_tablet_wifionly.mk`, sets `PRODUCT_DEVICE := milletwifi`, `PRODUCT_NAME := arrow_milletwifi`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletwifi.mk` | Full product definition: inherits `full_base.mk` and `device.mk`, sets `PRODUCT_NAME := full_milletwifi`, `PRODUCT_MODEL := SM-T330`. |
 | `manifest.xml` | HIDL manifest declaring `android.hardware.ir@1.0` version 1.0, interface `IConsumerIr`, instance `default`, transport `hwbinder`. Referenced from `BoardConfig.mk` via `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree contains the comment `# No Blobs`. |
@@ -50,7 +50,7 @@ This document describes how the files in this repository participate in a ArrowO
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء ArrowOS 11 للجهاز `milletwifi`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
+تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء ArrowOS 10 للجهاز `milletwifi`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
 
 ## مكوّنات المستودع
 
@@ -59,7 +59,7 @@ This document describes how the files in this repository participate in a ArrowO
 | `AndroidProducts.mk` | يسجّل خيارات lunch وهي `arrow_milletwifi-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | تهيئة على مستوى اللوحة: يتضمّن `device/samsung/milletwifi-common/BoardConfigCommon.mk`، ويضبط `TARGET_OTA_ASSERT_DEVICE`، ويختار defconfig النواة، ويتضمّن sepolicy المحلي، ويرث `vendor/samsung/milletwifi/BoardConfigVendor.mk`. |
 | `device.mk` | محتويات المنتج: يضيف حزمة IR HAL وملف الإذن، وتراكب الجهاز، ونطاق Soong، ويرث `vendor/samsung/milletwifi/milletwifi-vendor.mk` و`device/samsung/milletwifi-common/millet.mk`. |
-| `arrow_milletwifi.mk` | تعريف منتج ArrowOS 11: يرث `common_full_tablet_wifionly.mk`، ويضبط `PRODUCT_DEVICE := milletwifi` و`PRODUCT_NAME := arrow_milletwifi` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletwifi.mk` | تعريف منتج ArrowOS 10: يرث `common_full_tablet_wifionly.mk`، ويضبط `PRODUCT_DEVICE := milletwifi` و`PRODUCT_NAME := arrow_milletwifi` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletwifi.mk` | تعريف المنتج الكامل: يرث `full_base.mk` و`device.mk`، ويضبط `PRODUCT_NAME := full_milletwifi` و`PRODUCT_MODEL := SM-T330`. |
 | `manifest.xml` | بيان HIDL يصرّح عن `android.hardware.ir@1.0` بالإصدار 1.0 والواجهة `IConsumerIr` والنسخة `default` وناقل `hwbinder`. يُشار إليه من `BoardConfig.mk` عبر `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتحتوي هذه الشجرة على التعليق `# No Blobs` فقط. |

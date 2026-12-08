@@ -17,7 +17,7 @@
 
 
 
-# Inherit the ArrowOS 11 common configuration (provided by vendor/arrow in the ArrowOS 11 tree).
+# Inherit the ArrowOS 10 common configuration (provided by vendor/arrow in the ArrowOS 10 tree).
 $(call inherit-product, vendor/arrow/config/common.mk)
 
 $(call inherit-product, vendor/arrow/config/common.mk)
