@@ -10,7 +10,7 @@ This checklist covers the verification steps that could not be executed during d
 ## Preconditions
 
 - Unlocked bootloader on the target `milletwifi` device (unlocking wipes userdata).
-- A bootable image set built from a synced crDroid 11 tree with the vendor blobs extracted.
+- A bootable image set built from a synced ArrowOS 11 tree with the vendor blobs extracted.
 - `adb` and `fastboot` binaries from the Android SDK platform-tools.
 
 ## Flashing (not executed)
@@ -22,7 +22,7 @@ fastboot flash vendor vendor.img
 fastboot -w reboot        # wipes userdata; required on first flash
 ```
 
-Expected result: device boots into the crDroid setup wizard. AVB may reject unsigned images; the expected failure mode is a reboot loop or a verification error on the bootloader screen.
+Expected result: device boots into the ArrowOS 11 setup wizard. AVB may reject unsigned images; the expected failure mode is a reboot loop or a verification error on the bootloader screen.
 
 ## Serial console (not executed)
 
@@ -47,7 +47,7 @@ If a UART adapter is attached to the tablet's service points, the kernel command
 
 ## Regression checks after changes
 
-- `adb shell getprop ro.build.fingerprint` should report a `crdroid_milletwifi` build.
+- `adb shell getprop ro.build.fingerprint` should report a `arrow_milletwifi` build.
 - `adb shell getenforce` should report `Enforcing` unless permissive mode was intentionally set.
 - `adb shell dumpsys package android.hardware.consumerir` confirms the IR permission feature is declared.
 
@@ -64,7 +64,7 @@ If a UART adapter is attached to the tablet's service points, the kernel command
 ## المتطلبات المسبقة
 
 - مُحمِّل إقلاع مفتوح (unlocked) على جهاز `milletwifi` المستهدف (فتح المُحمِّل يمحو بيانات المستخدم).
-- مجموعة صور قابلة للإقلاع مبنية من شجرة crDroid 11 متزامَنة مع استخراج ملفات المورد.
+- مجموعة صور قابلة للإقلاع مبنية من شجرة ArrowOS 11 متزامَنة مع استخراج ملفات المورد.
 - أداتا `adb` و`fastboot` من حزمة Android SDK platform-tools.
 
 ## الفلاش (غير منفَّذ)
@@ -76,7 +76,7 @@ fastboot flash vendor vendor.img
 fastboot -w reboot        # يمسح بيانات المستخدم؛ مطلوب عند أول فلاش
 ```
 
-النتيجة المتوقعة: يقلع الجهاز إلى معالج إعداد crDroid. قد يرفض AVB الصور غير الموقعة؛ ونمط الفشل المتوقع هو حلقة إعادة إقلاع أو خطأ تحقق في شاشة المُحمِّل.
+النتيجة المتوقعة: يقلع الجهاز إلى معالج إعداد ArrowOS 11. قد يرفض AVB الصور غير الموقعة؛ ونمط الفشل المتوقع هو حلقة إعادة إقلاع أو خطأ تحقق في شاشة المُحمِّل.
 
 ## وحدة التحكم التسلسلية (غير منفَّذة)
 
@@ -101,7 +101,7 @@ fastboot -w reboot        # يمسح بيانات المستخدم؛ مطلوب 
 
 ## فحوصات انحدار بعد التغييرات
 
-- يجب أن يُظهر `adb shell getprop ro.build.fingerprint` بناءً باسم `crdroid_milletwifi`.
+- يجب أن يُظهر `adb shell getprop ro.build.fingerprint` بناءً باسم `arrow_milletwifi`.
 - يجب أن يُظهر `adb shell getenforce` القيمة `Enforcing` ما لم يُفعَّل الوضع المتساهل عمدًا.
 - يؤكد `adb shell dumpsys package android.hardware.consumerir` أن صلاحية IR مُعلنة.
 
