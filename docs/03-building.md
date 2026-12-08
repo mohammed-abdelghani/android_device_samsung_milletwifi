@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Pixel Experience Plus (Android 11) source tree.
+- A synced Pixel Experience (Android 10) source tree.
 - This repository checked out at `device/samsung/milletwifi`.
 - The companion repositories: `device/samsung/milletwifi-common`, `android_kernel_samsung_milletwifi` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).
@@ -15,7 +15,7 @@
 
 ## Placing the repositories
 
-The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the Pixel Experience Plus tree:
+The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the Pixel Experience tree:
 
 ```
 device/samsung/milletwifi/          <- this repository
@@ -34,7 +34,7 @@ Run from `device/samsung/milletwifi` inside the source tree:
 ./extract-files.sh /path/to/expanded/rom   # or point at an expanded ROM directory
 ```
 
-The script sources `tools/extract-utils/extract_utils.sh` from the Pixel Experience Plus tree, extracts this tree's blob lists (currently none), delegates to the `milletwifi-common` extractor, and finishes by regenerating vendor makefiles. When run outside a Pixel Experience Plus tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
+The script sources `tools/extract-utils/extract_utils.sh` from the Pixel Experience tree, extracts this tree's blob lists (currently none), delegates to the `milletwifi-common` extractor, and finishes by regenerating vendor makefiles. When run outside a Pixel Experience tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
 
 ## Generating vendor makefiles without a device
 
@@ -62,7 +62,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced Pixel Experience Plus tree | Run from `device/samsung/milletwifi` inside the tree |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced Pixel Experience tree | Run from `device/samsung/milletwifi` inside the tree |
 | Missing `vendor/samsung/milletwifi/BoardConfigVendor.mk` at build time | `setup-makefiles.sh` not run after extraction | Run `./setup-makefiles.sh` |
 | Build cannot find kernel defconfig | Kernel repository not at `kernel/` or defconfig name mismatch in `BoardConfig.mk` | Check `TARGET_KERNEL_CONFIG` against `arch/arm/configs/` in the kernel repo |
 
@@ -76,7 +76,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر Pixel Experience Plus (أندرويد 11) متزامَنة.
+- شجرة مصدر Pixel Experience (أندرويد 11) متزامَنة.
 - هذا المستودع مسحوبًا في المسار `device/samsung/milletwifi`.
 - المستودعات المرافقة: `device/samsung/milletwifi-common`، و`android_kernel_samsung_milletwifi` في المسار `kernel/`، ومستودع الـ manifest الذي يربط الباقي.
 - سلسلة أدوات عرضية (cross toolchain) لمعمارية ARM لبناء النواة (يوثّق مستودع النواة الإصدار `arm-linux-androideabi-4.9`).
@@ -84,7 +84,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## مواضع المستودعات
 
-تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة Pixel Experience Plus:
+تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة Pixel Experience:
 
 ```
 device/samsung/milletwifi/          <- هذا المستودع
@@ -103,7 +103,7 @@ vendor/samsung/milletwifi-common/   <- تُولَّد عبر سكربتات ال
 ./extract-files.sh /path/to/expanded/rom   # أو وجّه إلى مجلد ROM مفكوك
 ```
 
-يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Pixel Experience Plus، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletwifi-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Pixel Experience Plus يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
+يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Pixel Experience، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletwifi-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Pixel Experience يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
 
 ## توليد ملفات makefiles للمورد دون جهاز
 
@@ -131,7 +131,7 @@ scripts/check-docs.sh                         # اتساق الوثائق
 
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة Pixel Experience Plus متزامَنة | شغّله من `device/samsung/milletwifi` داخل الشجرة |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة Pixel Experience متزامَنة | شغّله من `device/samsung/milletwifi` داخل الشجرة |
 | غياب `vendor/samsung/milletwifi/BoardConfigVendor.mk` وقت البناء | لم يُشغَّل `setup-makefiles.sh` بعد الاستخراج | شغّل `./setup-makefiles.sh` |
 | فشل إيجاد defconfig النواة أثناء البناء | مستودع النواة ليس في `kernel/` أو اختلاف اسم defconfig في `BoardConfig.mk` | طابق `TARGET_KERNEL_CONFIG` مع `arch/arm/configs/` في مستودع النواة |
 
