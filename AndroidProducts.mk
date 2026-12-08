@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/milletwifi/crdroid_milletwifi.mk
+    device/samsung/milletwifi/aosp_milletwifi.mk
 
 COMMON_LUNCH_CHOICES := \
-    crdroid_milletwifi-user \
-    crdroid_milletwifi-userdebug \
-    crdroid_milletwifi-eng
+    aosp_milletwifi-user \
+    aosp_milletwifi-userdebug \
+    aosp_milletwifi-eng
