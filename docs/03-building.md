@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Evolution X (Android 11) source tree.
+- A synced Evolution X (Android 10) source tree.
 - This repository checked out at `device/samsung/milletwifi`.
 - The companion repositories: `device/samsung/milletwifi-common`, `android_kernel_samsung_milletwifi` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).

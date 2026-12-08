@@ -13,7 +13,7 @@ Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running Evolutio
 
 ## Overview
 
-This repository is the Evolution X (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `evolution_milletwifi` target inside a synced Evolution X source tree.
+This repository is the Evolution X (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `evolution_milletwifi` target inside a synced Evolution X source tree.
 
 The tree is intentionally narrow: it supports only the Wi-Fi-only tablet variant. Telephony and SMS features are disabled in the device overlays, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletwifi-common` and `android_vendor_samsung_milletwifi` repositories rather than this repository.
 
