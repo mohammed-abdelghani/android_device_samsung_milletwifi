@@ -15,12 +15,10 @@
 # limitations under the License.
 #
 
-# Inherit some common LineageOS stuff.
-$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
-
+# Inherit the base product definition.
 $(call inherit-product, device/samsung/milletwifi/full_milletwifi.mk)
 
 PRODUCT_DEVICE := milletwifi
-PRODUCT_NAME := lineage_milletwifi
+PRODUCT_NAME := milletwifi
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
