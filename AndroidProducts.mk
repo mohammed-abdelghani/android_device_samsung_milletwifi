@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/milletwifi/crdroid_milletwifi.mk
+    device/samsung/milletwifi/evolution_milletwifi.mk
 
 COMMON_LUNCH_CHOICES := \
-    crdroid_milletwifi-user \
-    crdroid_milletwifi-userdebug \
-    crdroid_milletwifi-eng
+    evolution_milletwifi-user \
+    evolution_milletwifi-userdebug \
+    evolution_milletwifi-eng

@@ -23,8 +23,8 @@ TARGET_OTA_ASSERT_DEVICE := millet,milletwifi,milletwifiue
 DEVICE_MANIFEST_FILE += device/samsung/milletwifi/manifest.xml
 
 # Kernel
-TARGET_KERNEL_CONFIG := crdroid_milletwifi_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := crdroid_milletwifi_recovery_defconfig
+TARGET_KERNEL_CONFIG := evolution_milletwifi_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := evolution_milletwifi_recovery_defconfig
 
 # SELinux
 include device/samsung/milletwifi/sepolicy/sepolicy.mk

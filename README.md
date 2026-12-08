@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running crDroid 11.
+Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running Evolution X.
 
 [العربية](#arabic)
 
@@ -13,14 +13,14 @@ Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running crDroid 
 
 ## Overview
 
-This repository is the crDroid 11 (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `crdroid_milletwifi` target inside a synced crDroid source tree.
+This repository is the Evolution X (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `evolution_milletwifi` target inside a synced Evolution X source tree.
 
 The tree is intentionally narrow: it supports only the Wi-Fi-only tablet variant. Telephony and SMS features are disabled in the device overlays, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletwifi-common` and `android_vendor_samsung_milletwifi` repositories rather than this repository.
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a crDroid source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
-- Not verified: a full image build (requires a complete crDroid 11 source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
+- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a Evolution X source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
+- Not verified: a full image build (requires a complete Evolution X source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
 
 ## Features
 
@@ -36,42 +36,42 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the build-time role o
 ```mermaid
 flowchart LR
     BL["Bootloader (device stock)"] --> BB["boot / vendor_boot<br/>+ dtbo (if used)"]
-    BB --> K["Kernel (zImage-dtb)<br/>crdroid_milletwifi"]
+    BB --> K["Kernel (zImage-dtb)<br/>evolution_milletwifi"]
     K --> DTB["DTB per SKU<br/>(kernel repo)"]
     K --> AU["Android userspace<br/>(this repo + common tree)"]
     K --> VB["Vendor blobs<br/>+ sepolicy + IR HAL"]
 ```
 
-This repository sits in the device-tree layer of the build: it describes the product (`crdroid_milletwifi`) and contributes makefiles, overlays, SELinux rules, and the HIDL manifest. The kernel and its device-tree blobs live in `android_kernel_samsung_milletwifi`; proprietary binaries live in the vendor repositories produced by `extract-files.sh`.
+This repository sits in the device-tree layer of the build: it describes the product (`evolution_milletwifi`) and contributes makefiles, overlays, SELinux rules, and the HIDL manifest. The kernel and its device-tree blobs live in `android_kernel_samsung_milletwifi`; proprietary binaries live in the vendor repositories produced by `extract-files.sh`.
 
 ## Devices
 
 | Device (codename / model)      | SoC                  | Architecture | DTS file (kernel repo)                                  | defconfig (kernel repo)                    | UART / console            | Storage      | Build verified | Runtime verified | Hardware status        |
 | ------------------------------ | -------------------- | ------------ | ------------------------------------------------------- | ------------------------------------------ | ------------------------- | ------------ | -------------- | ---------------- | ---------------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm Snapdragon 400 (MSM8226) | ARM          | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/crdroid_milletwifi_defconfig` | Not documented in this repository | eMMC (per device spec; not re-verified) | No — full tree not available | No — no emulator target | Not tested on hardware |
+| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm Snapdragon 400 (MSM8226) | ARM          | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (SKU variants r00–r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | Not documented in this repository | eMMC (per device spec; not re-verified) | No — full tree not available | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
-Prerequisites: a synced crDroid 11 source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
+Prerequisites: a synced Evolution X source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
 
 The repository provides two scripts that are meant to run from inside the source tree:
 
 ```bash
-# From device/samsung/milletwifi inside the crDroid tree:
+# From device/samsung/milletwifi inside the Evolution X tree:
 ./extract-files.sh            # pulls blobs from a connected device via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without extracting blobs
 ```
 
-Both scripts require `tools/extract-utils/extract_utils.sh` from the crDroid tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+Both scripts require `tools/extract-utils/extract_utils.sh` from the Evolution X tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
 ```
 android_device_samsung_milletwifi/
-├── AndroidProducts.mk        # lunch target choices (crdroid_milletwifi-user/-userdebug/-eng)
+├── AndroidProducts.mk        # lunch target choices (evolution_milletwifi-user/-userdebug/-eng)
 ├── BoardConfig.mk            # kernel config names, SELinux include, OTA assert devices
 ├── device.mk                 # product packages, overlays, permissions, vendor inherit
-├── crdroid_milletwifi.mk     # crDroid product definition (PRODUCT_NAME/DEVICE)
+├── evolution_milletwifi.mk     # Evolution X product definition (PRODUCT_NAME/DEVICE)
 ├── full_milletwifi.mk        # full product definition (PRODUCT_MODEL SM-T330)
 ├── manifest.xml              # HIDL manifest: android.hardware.ir 1.0
 ├── device-proprietary-files.txt  # blob list for this tree ("# No Blobs")
@@ -85,7 +85,7 @@ android_device_samsung_milletwifi/
 
 ## Customizing the device configuration
 
-To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, SELinux includes) and the product makefiles (`crdroid_milletwifi.mk`, `full_milletwifi.mk`, `device.mk`). Resource-level changes belong in `overlay/`; SELinux changes belong in `sepolicy/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
+To change board-level settings, edit `BoardConfig.mk` (kernel defconfig names, OTA assert list, SELinux includes) and the product makefiles (`evolution_milletwifi.mk`, `full_milletwifi.mk`, `device.mk`). Resource-level changes belong in `overlay/`; SELinux changes belong in `sepolicy/`. See [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) for a field-by-field reference.
 
 ## Known limitations
 
@@ -102,7 +102,7 @@ Unlocking the bootloader, flashing images, or running `extract-files.sh` against
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the crDroid build |
+| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the Evolution X build |
 | [docs/03-building.md](docs/03-building.md) | Source-tree placement, blob extraction, and build entry points |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | Reference for BoardConfig, product makefiles, overlays, sepolicy, and manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | Unexecuted checklist for verifying the device on real hardware |
@@ -120,7 +120,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## Credits
 
-crDroid project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
+Evolution X project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
 
 ---
 
@@ -130,20 +130,20 @@ crDroid project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
 
 ## العربية
 
-شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام crDroid 11.
+شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام Evolution X.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة crDroid 11 (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `crdroid_milletwifi` داخل شجرة مصدر crDroid متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة Evolution X (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `evolution_milletwifi` داخل شجرة مصدر Evolution X متزامَنة (synced).
 
 الشجرة مخصصة عمدًا للنسخة Wi-Fi فقط من الجهاز اللوحي: ميزات الهاتف والرسائل القصيرة (SMS) معطّلة في طبقات التراكب، ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة (proprietary blobs) من المستودعين المرافقين `android_device_samsung_milletwifi-common` و`android_vendor_samsung_milletwifi` وليس من هذا المستودع.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر crDroid (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
-- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر crDroid 11 كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر Evolution X (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
+- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر Evolution X كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
 
 ## المزايا
 
@@ -159,7 +159,7 @@ crDroid project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
 ```
 +------------------+     +---------------------+     +----------------------+
 |  Bootloader      | --> |  boot / vendor_boot | --> |  Kernel (zImage-dtb) |
-|  (device stock)  |     |  + dtbo (if used)   |     |  crdroid_milletwifi  |
+|  (device stock)  |     |  + dtbo (if used)   |     |  evolution_milletwifi  |
 +------------------+     +---------------------+     +----------+-----------+
                                                                 |
                           +-------------------------------------+-------------------------------------+
@@ -172,36 +172,36 @@ crDroid project and the CyanogenMod/AOSP heritage noted in file headers; Samsung
                                                         +----------------+
 ```
 
-يقع هذا المستودع في طبقة شجرة الأجهزة من عملية البناء: فهو يصف المنتج (`crdroid_milletwifi`) ويساهم بملفات makefiles وطبقات التراكب وقواعد SELinux وملف HIDL. أما النواة وملفات شجرة الأجهزة الثنائية (DTB) فتقع في `android_kernel_samsung_milletwifi`، والثنائيات المملوكة في مستودعات المورد الناتجة عن `extract-files.sh`.
+يقع هذا المستودع في طبقة شجرة الأجهزة من عملية البناء: فهو يصف المنتج (`evolution_milletwifi`) ويساهم بملفات makefiles وطبقات التراكب وقواعد SELinux وملف HIDL. أما النواة وملفات شجرة الأجهزة الثنائية (DTB) فتقع في `android_kernel_samsung_milletwifi`، والثنائيات المملوكة في مستودعات المورد الناتجة عن `extract-files.sh`.
 
 ## الأجهزة
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ------------------------------ | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏متغيرات SKU‏ من r00 إلى r05) | `arch/arm/configs/crdroid_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏متغيرات SKU‏ من r00 إلى r05) | `arch/arm/configs/evolution_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
-المتطلبات: شجرة مصدر crDroid 11 متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
+المتطلبات: شجرة مصدر Evolution X متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
 
 يوفّر المستودع سكربتين يُفترض تشغيلهما من داخل شجرة المصدر:
 
 ```bash
-# من داخل device/samsung/milletwifi في شجرة crDroid:
+# من داخل device/samsung/milletwifi في شجرة Evolution X:
 ./extract-files.sh            # يسحب الملفات الثنائية من جهاز متصل عبر adb، أو مرّر مسار ROM مفكوك الضغط
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles الخاصة بالمورد دون استخراج
 ```
 
-كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة crDroid؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة Evolution X؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
 ```
 android_device_samsung_milletwifi/
-├── AndroidProducts.mk        # خيارات هدف lunch (‏crdroid_milletwifi-user/-userdebug/-eng)
+├── AndroidProducts.mk        # خيارات هدف lunch (‏evolution_milletwifi-user/-userdebug/-eng)
 ├── BoardConfig.mk            # أسماء defconfig للنواة، تضمين SELinux، أجهزة OTA
 ├── device.mk                 # حزم المنتج، التراكبات، الأذونات، وراثة المورد
-├── crdroid_milletwifi.mk     # تعريف منتج crDroid (‏PRODUCT_NAME/DEVICE)
+├── evolution_milletwifi.mk     # تعريف منتج Evolution X (‏PRODUCT_NAME/DEVICE)
 ├── full_milletwifi.mk        # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T330)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.ir 1.0
 ├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة ("# No Blobs")
@@ -215,7 +215,7 @@ android_device_samsung_milletwifi/
 
 ## تخصيص تهيئة الجهاز
 
-لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمينات SELinux) وملفات تعريف المنتج (`crdroid_milletwifi.mk`، `full_milletwifi.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`، وتغييرات SELinux في `sepolicy/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
+لتغيير إعدادات اللوحة، عدّل `BoardConfig.mk` (أسماء defconfig للنواة، قائمة أجهزة OTA، تضمينات SELinux) وملفات تعريف المنتج (`evolution_milletwifi.mk`، `full_milletwifi.mk`، `device.mk`). وتخصيصات الموارد تكون في `overlay/`، وتغييرات SELinux في `sepolicy/`. راجع [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) لمرجع تفصيلي لكل حقل.
 
 ## القيود المعروفة
 
@@ -232,7 +232,7 @@ android_device_samsung_milletwifi/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء crDroid |
+| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء Evolution X |
 | [docs/03-building.md](docs/03-building.md) | مواضع شجرة المصدر، واستخراج الملفات الثنائية، ونقاط البناء |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | مرجع BoardConfig وملفات تعريف المنتج والتراكبات وsepolicy والـ manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | قائمة تحقق غير منفَّذة للتحقق من الجهاز على عتاد حقيقي |
@@ -250,6 +250,6 @@ android_device_samsung_milletwifi/
 
 ## الاعتمادات
 
-مشروع crDroid ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
+مشروع Evolution X ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
 
 </div>
