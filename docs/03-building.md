@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced LineageOS 18.1 (Android 11) source tree.
+- A synced crDroid 11 (Android 11) source tree.
 - This repository checked out at `device/samsung/milletwifi`.
 - The companion repositories: `device/samsung/milletwifi-common`, `android_kernel_samsung_milletwifi` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).
@@ -15,7 +15,7 @@
 
 ## Placing the repositories
 
-The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the LineageOS tree:
+The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the crDroid tree:
 
 ```
 device/samsung/milletwifi/          <- this repository
@@ -34,7 +34,7 @@ Run from `device/samsung/milletwifi` inside the source tree:
 ./extract-files.sh /path/to/expanded/rom   # or point at an expanded ROM directory
 ```
 
-The script sources `tools/extract-utils/extract_utils.sh` from the LineageOS tree, extracts this tree's blob lists (currently none), delegates to the `milletwifi-common` extractor, and finishes by regenerating vendor makefiles. When run outside a LineageOS tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
+The script sources `tools/extract-utils/extract_utils.sh` from the crDroid tree, extracts this tree's blob lists (currently none), delegates to the `milletwifi-common` extractor, and finishes by regenerating vendor makefiles. When run outside a crDroid tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
 
 ## Generating vendor makefiles without a device
 
@@ -46,7 +46,7 @@ Same helper requirements as `extract-files.sh`; it writes the `device.mk`/`Board
 
 ## Building the image
 
-The product targets are `lineage_milletwifi-user`, `lineage_milletwifi-userdebug`, and `lineage_milletwifi-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
+The product targets are `crdroid_milletwifi-user`, `crdroid_milletwifi-userdebug`, and `crdroid_milletwifi-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -62,7 +62,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced LineageOS tree | Run from `device/samsung/milletwifi` inside the tree |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced crDroid tree | Run from `device/samsung/milletwifi` inside the tree |
 | Missing `vendor/samsung/milletwifi/BoardConfigVendor.mk` at build time | `setup-makefiles.sh` not run after extraction | Run `./setup-makefiles.sh` |
 | Build cannot find kernel defconfig | Kernel repository not at `kernel/` or defconfig name mismatch in `BoardConfig.mk` | Check `TARGET_KERNEL_CONFIG` against `arch/arm/configs/` in the kernel repo |
 
@@ -76,7 +76,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر LineageOS 18.1 (أندرويد 11) متزامَنة.
+- شجرة مصدر crDroid 11 (أندرويد 11) متزامَنة.
 - هذا المستودع مسحوبًا في المسار `device/samsung/milletwifi`.
 - المستودعات المرافقة: `device/samsung/milletwifi-common`، و`android_kernel_samsung_milletwifi` في المسار `kernel/`، ومستودع الـ manifest الذي يربط الباقي.
 - سلسلة أدوات عرضية (cross toolchain) لمعمارية ARM لبناء النواة (يوثّق مستودع النواة الإصدار `arm-linux-androideabi-4.9`).
@@ -84,7 +84,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## مواضع المستودعات
 
-تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة LineageOS:
+تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة crDroid:
 
 ```
 device/samsung/milletwifi/          <- هذا المستودع
@@ -103,7 +103,7 @@ vendor/samsung/milletwifi-common/   <- تُولَّد عبر سكربتات ال
 ./extract-files.sh /path/to/expanded/rom   # أو وجّه إلى مجلد ROM مفكوك
 ```
 
-يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة LineageOS، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletwifi-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة LineageOS يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
+يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة crDroid، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletwifi-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة crDroid يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
 
 ## توليد ملفات makefiles للمورد دون جهاز
 
@@ -115,7 +115,7 @@ vendor/samsung/milletwifi-common/   <- تُولَّد عبر سكربتات ال
 
 ## بناء الصورة
 
-أهداف المنتج هي `lineage_milletwifi-user` و`lineage_milletwifi-userdebug` و`lineage_milletwifi-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
+أهداف المنتج هي `crdroid_milletwifi-user` و`crdroid_milletwifi-userdebug` و`crdroid_milletwifi-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
@@ -131,7 +131,7 @@ scripts/check-docs.sh                         # اتساق الوثائق
 
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة LineageOS متزامَنة | شغّله من `device/samsung/milletwifi` داخل الشجرة |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة crDroid متزامَنة | شغّله من `device/samsung/milletwifi` داخل الشجرة |
 | غياب `vendor/samsung/milletwifi/BoardConfigVendor.mk` وقت البناء | لم يُشغَّل `setup-makefiles.sh` بعد الاستخراج | شغّل `./setup-makefiles.sh` |
 | فشل إيجاد defconfig النواة أثناء البناء | مستودع النواة ليس في `kernel/` أو اختلاف اسم defconfig في `BoardConfig.mk` | طابق `TARGET_KERNEL_CONFIG` مع `arch/arm/configs/` في مستودع النواة |
 

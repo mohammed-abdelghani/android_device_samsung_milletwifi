@@ -15,12 +15,14 @@
 # limitations under the License.
 #
 
-# Inherit some common LineageOS stuff.
+
+
+# Inherit the crDroid common configuration (provided by vendor/lineage in the crDroid tree).
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 $(call inherit-product, device/samsung/milletwifi/full_milletwifi.mk)
 
 PRODUCT_DEVICE := milletwifi
-PRODUCT_NAME := lineage_milletwifi
+PRODUCT_NAME := crdroid_milletwifi
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
