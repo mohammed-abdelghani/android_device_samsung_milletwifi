@@ -33,20 +33,13 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the build-time role o
 
 ## Architecture
 
-```
-+------------------+     +---------------------+     +----------------------+
-|  Bootloader      | --> |  boot / vendor_boot | --> |  Kernel (zImage-dtb) |
-|  (device stock)  |     |  + dtbo (if used)   |     |  lineage_milletwifi  |
-+------------------+     +---------------------+     +----------+-----------+
-                                                                |
-                          +-------------------------------------+-------------------------------------+
-                          |                                     |                                     |
-                  +-------v--------+                    +-------v--------+                    +-------v--------+
-                  |  DTB per SKU   |                    | Android        |                    | Vendor blobs   |
-                  |  (kernel repo) |                    | userspace      |                    | + sepolicy     |
-                  +----------------+                    | (this repo +   |                    | + IR HAL       |
-                                                        |  common tree)  |                    +----------------+
-                                                        +----------------+
+```mermaid
+flowchart LR
+    BL["Bootloader (device stock)"] --> BB["boot / vendor_boot<br/>+ dtbo (if used)"]
+    BB --> K["Kernel (zImage-dtb)<br/>lineage_milletwifi"]
+    K --> DTB["DTB per SKU<br/>(kernel repo)"]
+    K --> AU["Android userspace<br/>(this repo + common tree)"]
+    K --> VB["Vendor blobs<br/>+ sepolicy + IR HAL"]
 ```
 
 This repository sits in the device-tree layer of the build: it describes the product (`lineage_milletwifi`) and contributes makefiles, overlays, SELinux rules, and the HIDL manifest. The kernel and its device-tree blobs live in `android_kernel_samsung_milletwifi`; proprietary binaries live in the vendor repositories produced by `extract-files.sh`.
