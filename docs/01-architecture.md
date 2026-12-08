@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this repository participate in a LineageOS 18.1 build for `milletwifi`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
+This document describes how the files in this repository participate in a /e/OS build for `milletwifi`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
 
 ## Repository components
 
@@ -50,7 +50,7 @@ This document describes how the files in this repository participate in a Lineag
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء LineageOS 18.1 للجهاز `milletwifi`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
+تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء /e/OS للجهاز `milletwifi`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
 
 ## مكوّنات المستودع
 

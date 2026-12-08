@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running LineageOS 18.1.
+Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running /e/OS.
 
 [العربية](#arabic)
 
@@ -13,14 +13,14 @@ Device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi) running LineageO
 
 ## Overview
 
-This repository is the LineageOS 18.1 (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `lineage_milletwifi` target inside a synced LineageOS source tree.
+This repository is the /e/OS (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 Wi-Fi, internally named `milletwifi` (model SM-T330, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `lineage_milletwifi` target inside a synced /e/OS source tree.
 
 The tree is intentionally narrow: it supports only the Wi-Fi-only tablet variant. Telephony and SMS features are disabled in the device overlays, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletwifi-common` and `android_vendor_samsung_milletwifi` repositories rather than this repository.
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a LineageOS source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
-- Not verified: a full image build (requires a complete LineageOS 18.1 source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
+- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a /e/OS source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
+- Not verified: a full image build (requires a complete /e/OS source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
 
 ## Features
 
@@ -52,17 +52,17 @@ This repository sits in the device-tree layer of the build: it describes the pro
 
 ## Getting started
 
-Prerequisites: a synced LineageOS 18.1 source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
+Prerequisites: a synced /e/OS source tree, this repository at `device/samsung/milletwifi`, the companion tree at `device/samsung/milletwifi-common`, and the vendor repositories at `vendor/samsung/milletwifi*` produced by blob extraction.
 
 The repository provides two scripts that are meant to run from inside the source tree:
 
 ```bash
-# From device/samsung/milletwifi inside the LineageOS tree:
+# From device/samsung/milletwifi inside the /e/OS tree:
 ./extract-files.sh            # pulls blobs from a connected device via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without extracting blobs
 ```
 
-Both scripts require `tools/extract-utils/extract_utils.sh` from the LineageOS tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+Both scripts require `tools/extract-utils/extract_utils.sh` from the /e/OS tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
@@ -102,7 +102,7 @@ Unlocking the bootloader, flashing images, or running `extract-files.sh` against
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the LineageOS build |
+| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the /e/OS build |
 | [docs/03-building.md](docs/03-building.md) | Source-tree placement, blob extraction, and build entry points |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | Reference for BoardConfig, product makefiles, overlays, sepolicy, and manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | Unexecuted checklist for verifying the device on real hardware |
@@ -120,7 +120,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## Credits
 
-LineageOS project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
+/e/OS project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
 
 ---
 
@@ -130,20 +130,20 @@ LineageOS project and the CyanogenMod/AOSP heritage noted in file headers; Samsu
 
 ## العربية
 
-شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام LineageOS 18.1.
+شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏`milletwifi`‏) تعمل بنظام /e/OS.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة LineageOS 18.1 (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `lineage_milletwifi` داخل شجرة مصدر LineageOS متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة /e/OS (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 Wi-Fi، واسمه الداخلي `milletwifi` (الطراز SM-T330، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `lineage_milletwifi` داخل شجرة مصدر /e/OS متزامَنة (synced).
 
 الشجرة مخصصة عمدًا للنسخة Wi-Fi فقط من الجهاز اللوحي: ميزات الهاتف والرسائل القصيرة (SMS) معطّلة في طبقات التراكب، ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة (proprietary blobs) من المستودعين المرافقين `android_device_samsung_milletwifi-common` و`android_vendor_samsung_milletwifi` وليس من هذا المستودع.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر LineageOS (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
-- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر LineageOS 18.1 كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر /e/OS (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
+- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر /e/OS كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
 
 ## المزايا
 
@@ -182,7 +182,7 @@ LineageOS project and the CyanogenMod/AOSP heritage noted in file headers; Samsu
 
 ## البدء السريع
 
-المتطلبات: شجرة مصدر LineageOS 18.1 متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
+المتطلبات: شجرة مصدر /e/OS متزامَنة، هذا المستودع في المسار `device/samsung/milletwifi`، والشجرة المشتركة في `device/samsung/milletwifi-common`، ومستودعات المورد في `vendor/samsung/milletwifi*` الناتجة عن استخراج الملفات الثنائية.
 
 يوفّر المستودع سكربتين يُفترض تشغيلهما من داخل شجرة المصدر:
 
@@ -232,7 +232,7 @@ android_device_samsung_milletwifi/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء LineageOS |
+| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء /e/OS |
 | [docs/03-building.md](docs/03-building.md) | مواضع شجرة المصدر، واستخراج الملفات الثنائية، ونقاط البناء |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | مرجع BoardConfig وملفات تعريف المنتج والتراكبات وsepolicy والـ manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | قائمة تحقق غير منفَّذة للتحقق من الجهاز على عتاد حقيقي |
@@ -250,6 +250,6 @@ android_device_samsung_milletwifi/
 
 ## الاعتمادات
 
-مشروع LineageOS ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
+مشروع /e/OS ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
 
 </div>
