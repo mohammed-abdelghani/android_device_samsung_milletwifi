@@ -17,7 +17,7 @@
 
 
 
-# Inherit the Pixel Experience Plus common configuration (provided by vendor/aosp in the Pixel Experience Plus tree).
+# Inherit the Pixel Experience common configuration (provided by vendor/aosp in the Pixel Experience tree).
 $(call inherit-product, vendor/aosp/config/common_full_tablet_wifionly.mk)
 
 $(call inherit-product, vendor/aosp/config/common_full_tablet_wifionly.mk)
