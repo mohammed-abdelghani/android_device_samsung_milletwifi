@@ -55,7 +55,7 @@ Changes confined to this repository can be checked without blobs:
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # shell syntax check (verified: passes)
 git diff --check                              # whitespace errors
-scripts/check-docs.sh                         # documentation consistency (see docs/04)
+scripts/check-docs.sh                         # documentation consistency
 ```
 
 ## Troubleshooting
@@ -124,7 +124,7 @@ vendor/samsung/milletwifi-common/   <- تُولَّد عبر سكربتات ال
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # فحص سلامة بناء السكربتات (تم التحقق: ينجح)
 git diff --check                              # أخطاء المسافات البيضاء
-scripts/check-docs.sh                         # اتساق الوثائق (راجع docs/04)
+scripts/check-docs.sh                         # اتساق الوثائق
 ```
 
 ## استكشاف الأخطاء
