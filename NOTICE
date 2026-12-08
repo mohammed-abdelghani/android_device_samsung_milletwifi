@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# NOTICE — android_device_samsung_milletwifi
+
+<a id="english"></a>
+## English
+
+## Copyright and attribution
+
+- Code in this repository is licensed under the Apache License, Version 2.0, except where file headers state otherwise.
+- File headers reference the LineageOS Project (2017-2018), the CyanogenMod Project (2014-2016), and the Android Open Source Project.
+- `android.hardware.ir@1.0` is an Android HIDL interface; the IR service binary is a proprietary Samsung component delivered through the vendor repositories.
+- Device hardware: Samsung Galaxy Tab 4 8.0 Wi-Fi (SM-T330), Snapdragon 400 (MSM8226).
+
+---
+
+<div dir="rtl" lang="ar">
+
+## العربية
+
+## حقوق النشر والإسناد
+
+- الشيفرة في هذا المستودع مرخّصة بموجب رخصة Apache 2.0 ما لم تنص رؤوس الملفات على خلاف ذلك.
+- تشير رؤوس الملفات إلى مشروع LineageOS (2017-2018) ومشروع CyanogenMod (2014-2016) ومشروع Android Open Source.
+- `android.hardware.ir@1.0` واجهة HIDL لأندرويد؛ وثنائي خدمة IR مكوّن مملوك من Samsung يُسلَّم عبر مستودعات المورد.
+- عتاد الجهاز: Samsung Galaxy Tab 4 8.0 Wi-Fi (SM-T330) بمعالج Snapdragon 400 (MSM8226).
+
+</div>
