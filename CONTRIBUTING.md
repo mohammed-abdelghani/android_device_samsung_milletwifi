@@ -7,7 +7,7 @@
 
 ## How to contribute
 
-This repository is hosted on GitHub. Submit changes as pull requests against the `arrowos-11` branch (or `main` if that is the integration branch for your work).
+This repository is hosted on GitHub. Submit changes as pull requests against the `arrowos-10` branch (or `main` if that is the integration branch for your work).
 
 ## Change guidelines
 
@@ -31,7 +31,7 @@ Follow the existing history style: short imperative subjects such as `device: se
 
 ## كيفية المساهمة
 
-هذا المستودع مستضاف على GitHub. قدّم التغييرات كطلبات سحب (pull requests) على فرع `arrowos-11` (أو `main` إن كان هو فرع الدمج في عملك).
+هذا المستودع مستضاف على GitHub. قدّم التغييرات كطلبات سحب (pull requests) على فرع `arrowos-10` (أو `main` إن كان هو فرع الدمج في عملك).
 
 ## إرشادات التغيير
 
