@@ -20,7 +20,7 @@
 # Inherit the Pixel Experience Plus common configuration (provided by vendor/aosp in the Pixel Experience Plus tree).
 $(call inherit-product, vendor/aosp/config/common_full_tablet_wifionly.mk)
 
-$(call inherit-product, vendor/aosp/config/common_full_tablet_wifionly.mk)
+$(call inherit-product, device/samsung/milletwifi/full_milletwifi.mk)
 
 PRODUCT_DEVICE := milletwifi
 PRODUCT_NAME := aosp_milletwifi
